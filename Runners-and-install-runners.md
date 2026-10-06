@@ -60,12 +60,18 @@ and downloads nothing. shellcheck skips its download when the pinned version is 
 workflow that imports once per run and restores `.godot/` in its other jobs passes `import: false`
 to them; the class-cache assert still runs.
 
-**Releases (3.4.0).** `install-runners` also writes `.github/workflows/release.yml`. It runs on
-`workflow_dispatch` with a `tag` input (an auto-tag job dispatches it after a version bump) or on a
-pushed `v*` tag. Jobs: `config` reads `[release]` from `godot-devkit.toml`; `gate` runs the release
-gate, one parallel job per `gate` entry (each up to `gate_timeout` minutes, 30 by default); `release` creates the GitHub Release, its body the merging PR's
-`## Release notes` section or generated notes; `export` exports each preset and uploads the
-archives. It never deletes Actions caches. `[release]` keys:
+**Releases (3.4.0; tag last since 3.6.0).** `install-runners` also writes `.github/workflows/release.yml`.
+It runs on `workflow_dispatch` or on a pushed `v*` tag. A dispatch takes `tag` (required, starts
+with `v`, need not exist) and `sha` (optional; default the commit of the dispatch ref). An auto-tag
+job, or any decide step, passes both. A pushed tag builds that tag at its commit. The tag is
+created last, so a failed gate or export leaves no tag. Jobs, in order: `config` reads `[release]`
+from `godot-devkit.toml` and resolves the sha, and every job checks out that sha; `gate` runs the
+release gate, one parallel job per `gate` entry (each up to `gate_timeout` minutes, 30 by
+default); `export` exports each preset and uploads its archive as a workflow artifact
+(`release-<slug>`, kept 1 day); `release` downloads the archives and fails, creating nothing, if
+the tag exists at another commit. Otherwise it creates or updates the GitHub Release at the sha
+(this creates the tag), its body the merging PR's `## Release notes` section or generated notes,
+and uploads the assets. It never deletes Actions caches. `[release]` keys:
 
 | key | default |
 |---|---|
