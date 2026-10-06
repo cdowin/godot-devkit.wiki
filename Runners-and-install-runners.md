@@ -54,6 +54,31 @@ safe to delete only when `GDK_CHECKS` names `godot-check` and `[roster] checks` 
 `check uid` runs in `make check`, and so in `make verify`. `uid-scan` is not a verify tier, so
 without `godot-check` in `GDK_CHECKS` the file is the only CI uid gate: keep it.
 
+**Preinstalled engine and `import: false` (3.3.0).** A runner image may carry the engine at
+`<godot-root>/<version>/godot` (input `godot-root`, default `/opt/godot`); the action then uses it
+and downloads nothing. shellcheck skips its download when the pinned version is installed. A
+workflow that imports once per run and restores `.godot/` in its other jobs passes `import: false`
+to them; the class-cache assert still runs.
+
+**Releases (3.4.0).** `install-runners` also writes `.github/workflows/release.yml`. It runs on
+`workflow_dispatch` with a `tag` input (an auto-tag job dispatches it after a version bump) or on a
+pushed `v*` tag. Jobs: `config` reads `[release]` from `godot-devkit.toml`; `gate` runs the release
+gate (up to 30 minutes); `release` creates the GitHub Release, its body the merging PR's
+`## Release notes` section or generated notes; `export` exports each preset and uploads the
+archives. It never deletes Actions caches. `[release]` keys:
+
+| key | default |
+|---|---|
+| `godot_patch` | none; required (MAJOR.MINOR comes from `project.godot`) |
+| `title` | the repository name |
+| `gate` | `verify` if the Makefile defines it, else `milestone`, else `""` (no gate); a string or a list |
+| `before_export` | `[]`: shell commands run before each export, with `$GODOT` set |
+| `version_file`, `version_placeholder` | `""` (no injection); set both or neither |
+| `presets` | every `[preset.N]` in `export_presets.cfg` with `name` and `export_path` |
+
+`[[release.presets]]` tables take `preset`, and optionally `output`, `archive` (`zip` or `tar.gz`)
+and `name`. A default archive is `tar.gz` when the preset name holds "linux", else `zip`.
+
 **The diff slice.** `integration.sh --diff <ref>` (`make integration-diff`) boots the scenarios
 whose `## covers:` header names a touched path, plus smoke. A touched file under
 `GDK_SCENARIO_FIXTURE_DIR` (default `tests/support/`) selects every scenario whose text names it,
