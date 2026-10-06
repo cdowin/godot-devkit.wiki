@@ -63,7 +63,7 @@ to them; the class-cache assert still runs.
 **Releases (3.4.0).** `install-runners` also writes `.github/workflows/release.yml`. It runs on
 `workflow_dispatch` with a `tag` input (an auto-tag job dispatches it after a version bump) or on a
 pushed `v*` tag. Jobs: `config` reads `[release]` from `godot-devkit.toml`; `gate` runs the release
-gate (up to 30 minutes); `release` creates the GitHub Release, its body the merging PR's
+gate, one parallel job per `gate` entry (each up to `gate_timeout` minutes, 30 by default); `release` creates the GitHub Release, its body the merging PR's
 `## Release notes` section or generated notes; `export` exports each preset and uploads the
 archives. It never deletes Actions caches. `[release]` keys:
 
@@ -71,7 +71,8 @@ archives. It never deletes Actions caches. `[release]` keys:
 |---|---|
 | `godot_patch` | none; required (MAJOR.MINOR comes from `project.godot`) |
 | `title` | the repository name |
-| `gate` | `verify` if the Makefile defines it, else `milestone`, else `""` (no gate); a string or a list |
+| `gate` | `verify` if the Makefile defines it, else `milestone`, else `""` (no gate); a string or a list. Each entry is one parallel job running `make <entry>`; an entry may hold several targets and make variables (a shard: `"integration-all GDK_SHARD=1/3"`). Any red job stops the release |
+| `gate_timeout` | `30`; the `timeout-minutes` of each gate job, a positive integer |
 | `before_export` | `[]`: shell commands run before each export, with `$GODOT` set |
 | `version_file`, `version_placeholder` | `""` (no injection); set both or neither |
 | `presets` | every `[preset.N]` in `export_presets.cfg` with `name` and `export_path` |
