@@ -30,6 +30,12 @@
 | `autoloads add <Name> <res://path> [--dry-run]` · `autoloads rm <Name>` | declare or remove one `project.godot` autoload as an enabled singleton (`Name="*res://path"`); a missing file, a non-canonical path, a bad name (not an identifier, an engine class or a project `class_name`), a name already pointing elsewhere or declared disabled is refused, and a repeat is a no-op |
 | `tiles paint <file> --layer NAME --region X0,Y0,X1,Y1 --tile SRC/AX,AY[/ALT]` · `tiles erase …` | fill or clear a rectangle of one `TileMapLayer`; only that property's base64 is regenerated |
 
+**Localization** (pure parse; writes one file, or refuses):
+
+| verb | what it does |
+|---|---|
+| `pot [--dry-run \| --check]` | write the POT that the editor's POT Generation writes, byte for byte (Godot 4.7), from `project.godot`'s `internationalization/locale/translations_pot_files` to `[pot] output`; prints files scanned and msgids written; `--check` exits 1 on drift with a `MISSING`/`EXTRA` line per msgid, or one `DRIFT` line when only references, comments or order moved; a non-`.gd` entry, an empty manifest, a parse error or a constant only the editor can fold is refused with exit 2 |
+
 **The installer:** `install-runners [--force] [--diff]` — see [Runners and install-runners](Runners-and-install-runners).
 
 **The gates:** `check <gate>` for one, `check all` for the eight, `check <gate> --help` for that
