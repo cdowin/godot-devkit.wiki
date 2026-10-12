@@ -42,3 +42,12 @@
 gate's contract, config and scope. `check uid --fix` applies the repairs the gate already computes.
 
 See also: [[The eight gates]], [[Configuration reference]].
+
+
+## Comment and test-code budgets
+
+`godot-devkit stats [dir ...] [--by dir] [--json] [--ratchet FILE]` reports physical/code/comment/doc/inline/docstring/test counts from git-known files. The shared GDScript tokenizer distinguishes real comments from hashes and escaped quotes in strings. `comments` includes own-line # comments and standalone docstrings; `docs` is the ## subset and is not added twice. Inline comment and docstring counts are separately limited so prose cannot move to evade a cap.
+
+Capture a baseline once with `godot-devkit stats --json > tools/ci/stats-baseline.json`. Run the same scope and role roots with `godot-devkit stats --ratchet tools/ci/stats-baseline.json`. Comment/doc/inline/docstring limits and test-code/case limits must not grow. Production code counts are context rather than a dilution ratio. Existing baseline limits are checked against origin/main, or HEAD in a standalone repository; scope changes, deleted caps and cap increases fail. Malformed input exits 2 and a zero-file scan fails.
+
+Introduced in 3.8.0. Table readers must accept the new columns; JSON fields are additive. No engine process or runtime dependency is introduced.
