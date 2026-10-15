@@ -6,8 +6,8 @@ A game needs godot-devkit and nothing from agentic-sdlc to run `make check`, `ma
 checks) come from the agentic-sdlc plugin: see [cdowin/agentic-sdlc](https://github.com/cdowin/agentic-sdlc).
 
 The verbs: `scene`, `scene-diff`, `refs`, `orphans`, `autoloads`, `stats`, `tiles` (read and
-surgical write), `check <gate>` and `check all`, and two installers, `install-runners` and
-`install-gates`.
+surgical write), `check <gate>` and `check all`, and installers `install-runners`,
+`install-gates` and `install-skills`.
 
 `Makefile.tiers` finds this kit in one of two shapes; keep one:
 
@@ -63,3 +63,9 @@ the same command, `--version`, whenever `uv.lock` names the kit.
   and open the bump PR themselves.
 
 Next: [[Quickstart]]. How the Makefile targets work: [[Gate framework]]. Moving from 2.x: [[Migrating from 2.x to 3.x]].
+
+## Agent UI skill (3.9.0)
+
+Run `godot-devkit install-skills --runtime codex` for a repository-local `.agents/skills/godot-ui`, or `--runtime claude` for `.claude/skills/godot-ui`. Use `--dest ~/.agents/skills` (Codex) or `--dest ~/.claude/skills` (Claude) for user scope. Verify installed content with the same destination and `--check`. Upgrades do not silently replace differing files: review `--diff`, then use `--force` when appropriate.
+
+Route native UI design, implementation and review through `godot-ui` in the project's agent instructions. Confirm the runtime lists the installed skill as enabled; files on disk alone do not prove discovery. Codex also selects skills by their description. A restart may be needed if discovery has not refreshed. Optional general design skills remain independent packages; devkit neither installs nor imports them.
