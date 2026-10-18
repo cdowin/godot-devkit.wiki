@@ -1,8 +1,8 @@
 # godot-devkit
 
-Scene tooling and eight static gates for Godot 4.x projects, shipped as a pinned-tag, stdlib-only Python package. It reads `.tscn`/`.tres` files without loading them, edits them without reformatting them, and gates the silent-failure classes Godot drops without a word. Nothing here boots Godot.
+Scene tooling, configurable static checks and installable Godot runners for Godot 4.x projects. The pinned, stdlib-only Python CLI reads and edits `.tscn`/`.tres` as text without starting Godot. Installed shell runners use a sandboxed `user://` for engine import, script compilation, main-scene boot and GUT tests. The tested runner baseline is Godot 4.7.2 with GUT 9.6.1.
 
-> Any change you can make to a scene by hand, you should be able to make through one deterministic command that touches nothing else, and prove it without reading the file.
+> Any change you can make to a scene by hand should be makeable through one deterministic command that touches nothing else, and provable without reading the file.
 
 **Getting started**
 - [[Installing and pinning]]
@@ -10,7 +10,7 @@ Scene tooling and eight static gates for Godot 4.x projects, shipped as a pinned
 
 **Reference**
 - [[Verb reference]]
-- [[The eight gates]]
+- [[The eight gates|Static checks]]
 - [[Configuration reference]]
 
 **Guides**
@@ -20,6 +20,7 @@ Scene tooling and eight static gates for Godot 4.x projects, shipped as a pinned
 - [[Troubleshooting]]
 
 **Upgrading**
+- [[Migrating from 3.x to 4.0]]
 - [[Migrating from 2.x to 3.x]]
 
 **Maintaining**

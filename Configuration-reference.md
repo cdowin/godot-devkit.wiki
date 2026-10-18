@@ -4,15 +4,17 @@ Optional, at the repo root. Every tool works with stock defaults; a section over
 names, and a repo with no `godot-devkit.toml` behaves byte-identically to one declaring the defaults.
 `check <gate> --help` prints each gate's section in full.
 
-The block below is `src/godot_devkit/data/godot-devkit.example.toml` in the repo, one example of every key a reader accepts. A test keeps it complete: a new config key lands with its example in the same PR.
+The block below shows common settings. The complete, tested key inventory is
+`src/godot_devkit/data/godot-devkit.example.toml` in the repository.
 
 ```toml
 [roster]
-checks = ["uid", "tres", "props"]  # narrows `check all` for THIS repo (stock: all eight);
-                                   # an unknown name exits 2
-[checks]
-godot = ["uid", "tres", "props"]   # 3.x only: the pre-3.0 spelling of `[roster] checks`, read
-                                   # with a deprecation line; removed in 4.0
+checks = ["warnings", "props", "defaults", "rng", "tres-comment", "unit-disk"]
+                                   # replaces the stock roster for THIS repo; an unknown name exits 2
+[warnings]
+errors = ["unused_variable", "integer_division"]
+                                   # each must be gdscript/warnings/<name>=2 under
+                                   # [debug] in project.godot; an empty list is refused
 
 [uid]
 exclude_prefixes = ["addons/"]     # scopes every uid check
@@ -46,16 +48,11 @@ forbidden_literals = { "a real save path" = ["user://saves/", "user://settings\\
 forbidden_calls = { "the live settings autoload" = ["SettingsManager\\.(save|load)_settings\\("] }
 min_args = { "SaveService.save" = 2 }
 baseline = { "tests/unit/test_save_roundtrip.gd" = 3 }
-[test_shape]
-scenario_root = "tests/integration"
-unit_root = "tests/unit"           # the other side of the tier-balance line
-cap = 300                          # lines; a NEW scenario over it fails
-infra = ["scenario_base.gd"]       # basenames of the tier's shared harness, not priced as scenarios
-ledger = { "tests/integration/big_flow.gd" = 812 }   # existing debt at its CURRENT size; only shrinks
-header = true                      # every booted scenario declares `## covers:` and `## Boots because:`
-header_ledger = ["tests/integration/big_flow.gd"]    # scenarios exempt until they carry both lines; only shrinks
-runner = "tools/dev/runners/integration.sh"
-
+[test_shape]                       # opt-in, pure tracked-file line budget
+integration_root = "tests/integration"
+unit_root = "tests/unit"
+cap = 300
+ledger = { "tests/integration/test_big_flow.gd" = 812 }
 [autoloads]
 suffixes = { Manager = "emits", Registry = "inert" }
 expected_prefixes = ["autoloads/core/", "autoloads/presentation/"]
@@ -75,4 +72,11 @@ output = "locale/messages.pot"     # required by `godot-devkit pot`: repo-relati
                                    # Godot stores no POT path in project.godot
 ```
 
-See also: [[The eight gates]].
+The stock `check all` roster is the six names shown above. `uid`, `tres`, `canonical`, `patterns`
+and `test-shape` remain individually callable and can be added to `[roster] checks`. The removed
+`[checks] godot` spelling is invalid in 4.0. The warnings check also fails if
+`gdscript/warnings/enable=false` in `project.godot`. Omit `warnings` from the roster to disable that
+policy. `test-shape` is an opt-in line budget over tracked integration scripts. Old keys
+`scenario_root`, `runner`, `header`, `header_ledger` and `infra` are refused at exit 2; it has no
+scenario-header or runner dependency. See [[The eight gates|Static checks]] and
+[[Migrating from 3.x to 4.0]].

@@ -38,9 +38,9 @@
 
 **The installer:** `install-runners [--force] [--diff]` — see [Runners and install-runners](Runners-and-install-runners).
 
-**Agent UI skill:** `install-skills [--runtime codex|claude] [--dest ROOT] [--check] [--diff] [--force]` (3.9.0). Installs bundled `godot-ui` below a skills root: `.agents/skills` for Codex or `.claude/skills` for Claude by default. `--dest` selects another root, including user scope. `--check` is read-only and returns 1 for missing/outdated files; `--diff` previews without writing. Differing regular files require `--force`. Symlinks below the selected root are refused; an explicitly selected root may itself be a symlink. The skill defines component contracts, native layout ownership and rendered-state proof; static tooling does not certify visual fit.
+**Agent skills:** `install-skills [--runtime codex|claude] [--skill NAME] [--dest ROOT] [--check] [--diff] [--force]` installs `godot-101`, `godot-native-first` and `godot-ui` under `.agents/skills` for Codex or `.claude/skills` for Claude by default. `--skill` selects one; `--dest` selects another root. `--check` is read-only and returns 1 for missing or outdated files; `--diff` previews without writing. Differing regular files require `--force`. Symlinks below the selected root are refused; an explicitly selected root may itself be a symlink.
 
-**The gates:** `check <gate>` for one, `check all` for the eight, `check <gate> --help` for that
+**Static checks:** `check <gate>` for one, `check all` for the configured roster, `check <gate> --help` for that
 gate's contract, config and scope. `check uid --fix` applies the repairs the gate already computes.
 
 See also: [[The eight gates]], [[Configuration reference]].

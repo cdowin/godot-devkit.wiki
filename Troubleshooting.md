@@ -24,4 +24,5 @@ A published wheel is never replaced. If a tag is moved or a Release is deleted a
 
 ## Deprecated 2.x names
 
-`devkit.toml`, `[checks] godot` and `make milestone` still work in 3.x with one deprecation line on stderr. They are removed in 4.0. See [[Migrating from 2.x to 3.x]].
+`devkit.toml`, `[checks] godot` and `make milestone` were 3.x aliases. They are removed in 4.0.
+See [[Migrating from 3.x to 4.0]].

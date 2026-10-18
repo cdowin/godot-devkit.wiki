@@ -57,15 +57,28 @@ once `uv.lock` names the kit, `Makefile.tiers` runs `uv run --frozen godot-devki
 `uv sync` to forget, and never rewrites the lock. In CI the installed `godot-toolchain` action runs
 the same command, `--version`, whenever `uv.lock` names the kit.
 
-- **Upgrade:** `uv add --dev godot-devkit==X.Y.Z`, then `install-gates --diff` and
-  `install-runners --diff` to see what the new installables change.
+- **Upgrade:** pin `godot-devkit==4.0.0` for the 4.0 release, then run
+  `install-gates --diff`, `install-runners --diff` and `install-skills --diff` for the chosen
+  runtime. Review project-owned runner headers before `--force` replaces whole files.
 - **Bots:** the pin lives in `pyproject.toml` and `uv.lock`, where Renovate and Dependabot can see it
   and open the bump PR themselves.
 
-Next: [[Quickstart]]. How the Makefile targets work: [[Gate framework]]. Moving from 2.x: [[Migrating from 2.x to 3.x]].
+Next: [[Quickstart]]. How the Makefile targets work: [[Gate framework]]. Moving from 3.x:
+[[Migrating from 3.x to 4.0]].
 
-## Agent UI skill (3.9.0)
+The installed engine runners were tested with Godot 4.7.2 and GUT 9.6.1. Older versions are
+unverified. The Python CLI parses Godot 4.x text scenes; optional UID and `.tres` checks target
+Godot 4.4+ resource text.
 
-Run `godot-devkit install-skills --runtime codex` for a repository-local `.agents/skills/godot-ui`, or `--runtime claude` for `.claude/skills/godot-ui`. Use `--dest ~/.agents/skills` (Codex) or `--dest ~/.claude/skills` (Claude) for user scope. Verify installed content with the same destination and `--check`. Upgrades do not silently replace differing files: review `--diff`, then use `--force` when appropriate.
+## Agent skills
 
-Route native UI design, implementation and review through `godot-ui` in the project's agent instructions. Confirm the runtime lists the installed skill as enabled; files on disk alone do not prove discovery. Codex also selects skills by their description. A restart may be needed if discovery has not refreshed. Optional general design skills remain independent packages; devkit neither installs nor imports them.
+Run `godot-devkit install-skills --runtime codex` for repository-local `.agents/skills/`, or
+`--runtime claude` for `.claude/skills/`. It installs `godot-101`, `godot-native-first` and
+`godot-ui`; `--skill NAME` selects one. Use `--dest` for another skills root. Verify installed
+content with `--check`. Upgrades do not silently replace differing files: review `--diff`, then
+use `--force` after preserving local edits.
+
+Route Godot onboarding and system design through `godot-101` and `godot-native-first`. Prefer
+`class_name` types, scene-owned nodes and Resources before autoloads. Route native UI design,
+implementation and review through `godot-ui`. Confirm the runtime discovers the installed skills;
+a restart may be needed if discovery has not refreshed.

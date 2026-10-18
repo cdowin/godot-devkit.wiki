@@ -6,7 +6,7 @@
 
 **Reference**
 - [[Verb reference]]
-- [[The eight gates]]
+- [[The eight gates|Static checks]]
 - [[Configuration reference]]
 
 **Guides**
@@ -16,6 +16,7 @@
 - [[Troubleshooting]]
 
 **Upgrading**
+- [[Migrating from 3.x to 4.0]]
 - [[Migrating from 2.x to 3.x]]
 
 **Maintaining**
