@@ -14,7 +14,7 @@ The Python checks parse project text and never start Godot. The installed `make 
 | `unit-disk` | Unit tests that touch real `user://` paths or project-defined disk calls | `[unit_disk]` |
 | `uid` (opt-in) | Script reference and sidecar UID drift | `[uid]` |
 | `tres` (opt-in) | Path-only resource references | `[tres]` |
-| `canonical` (opt-in) | Resource spelling or order that Godot's saver rewrites | `[canonical]` |
+| `canonical` (opt-in) | Resource spelling or order that Godot's saver rewrites; since 4.3.0 also dictionary key order, SpriteFrames, untyped-array wrappers and file layout (header, ext and sub order, shader parameters). FAIL reads `N drift(s) in X of Y .tres file(s)` | `[canonical]` |
 | `patterns` (opt-in) | Project-defined regular-expression rules | `[[patterns.rule]]` |
 | `test-shape` (opt-in) | Tracked integration-script line cap and ledger; no runner or scenario headers | `[test_shape] integration_root`, `unit_root`, `cap`, `ledger` |
 
