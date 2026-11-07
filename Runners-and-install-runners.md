@@ -13,6 +13,7 @@ The Python CLI parses text without booting Godot. Installed engine runners sandb
 | `make unit ARGS="<GUT options>"` | GUT using `.gutconfig.json` by default |
 | `make integration ARGS="<GUT options>"` | GUT using `.gutconfig.integration.json` by default |
 | `make capture NAME=eyes` | Headed GUT `tests/capture/test_eyes.gd`, saving `.capture-reports/eyes.png`; local display required |
+| `make ui-fit` | Boots each `[ui_fit]` scene headless with pseudolocalization at the smallest and largest window (and after `large_text_hook`); prints `  spills  <scene> : <node> — <why>` and `  cut  …`; draws each failing scene to `.ui-fit-reports/` through render.sh (display needed; `GDK_UI_FIT_CAPTURE=0` skips); 0 scenes fails |
 | `make import` | Rebuild `.godot` import cache in sandbox |
 | `make verify` | Configured checks plus `parse`, `lint`, `unit`, `integration` |
 

@@ -67,6 +67,11 @@ convention_files = ["default_bus_layout.tres"]
 tests = ["tests/"]
 tools = ["tools/"]
 vendored = ["addons/"]                # list only the vendored addons; your own addon is game code
+[ui_fit]
+scenes = ["ui/gallery/"]           # .tscn files or folders ending "/" (subfolders too)
+smallest_window = [1280, 720]
+largest_window = [3840, 2160]
+large_text_hook = ""               # "res://ui/text_size.gd:use_large_text": static func, no args
 [pot]
 output = "locale/messages.pot"     # required by `godot-devkit pot`: repo-relative, ends in .pot;
                                    # Godot stores no POT path in project.godot
