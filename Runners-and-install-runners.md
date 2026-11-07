@@ -13,7 +13,7 @@ The Python CLI parses text without booting Godot. Installed engine runners sandb
 | `make unit ARGS="<GUT options>"` | GUT using `.gutconfig.json` by default |
 | `make integration ARGS="<GUT options>"` | GUT using `.gutconfig.integration.json` by default |
 | `make capture NAME=eyes` | Headed GUT `tests/capture/test_eyes.gd`, saving `.capture-reports/eyes.png`; local display required |
-| `make ui-fit` | Boots each `[ui_fit]` scene headless with pseudolocalization at the smallest and largest window (and after `large_text_hook`); prints `  spills  <scene> : <node> — <why>` and `  cut  …`; draws each failing scene to `.ui-fit-reports/` through render.sh (display needed; `GDK_UI_FIT_CAPTURE=0` skips); 0 scenes fails |
+| `make ui-fit` | Boots each `[ui_fit]` scene headless with pseudolocalization at the smallest and largest window (and after `large_text_hook`); prints one line per cause, `  spills  <scene> : <node> — <why>` and `  cut  …`, where `<scene>` is the scene that saved the node, so a repeated sub-scene is one line ending `(x<n>, e.g. <booted scene> : <path>)` (the log keeps one `UI_FIT_AT` line per instance). Under a plain Control parent, `spills` counts only an axis the child grew past its anchors and offsets (authored overhang passes); `clip_text` is not an overflow policy (use `text_overrun_behavior`, `OVERRUN_TRIM_CHAR` for a hard cut). No `.godot/global_script_class_cache.cfg` exits 2 with a `make import` hint (4.8.0); draws each failing scene to `.ui-fit-reports/` through render.sh (display needed; `GDK_UI_FIT_CAPTURE=0` skips); 0 scenes fails |
 | `make import` | Rebuild `.godot` import cache in sandbox |
 | `make verify` | Configured checks plus `parse`, `lint`, `unit`, `integration` |
 
