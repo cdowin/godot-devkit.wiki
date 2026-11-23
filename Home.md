@@ -6,26 +6,20 @@ It is made by [Signal and Echo](https://signalandecho.com), an indie game studio
 
 > Any change you can make to a scene by hand should be makeable through one deterministic command that touches nothing else, and provable without reading the file.
 
-**Getting started**
+**Guides** (`guides/`)
 - [[Installing and pinning]]
 - [[Quickstart]]
-
-**Reference**
-- [[Verb reference]]
-- [[The eight gates|Static checks]]
-- [[Configuration reference]]
-
-**Guides**
-- [[Gate framework]]
-- [[Runners and install-runners]]
 - [[CI recipes and shards]]
 - [[Troubleshooting]]
-
-**Upgrading**
 - [[Migrating from 3.x to 4.0]]
 - [[Migrating from 2.x to 3.x]]
-
-**Maintaining**
 - [[Maintaining]]
+
+**Reference** (`reference/`)
+- [[Verb reference]]
+- [[Static checks|The eight gates]]
+- [[Configuration reference]]
+- [[Gate framework]]
+- [[Runners and install-runners]]
 
 Source and releases: https://github.com/cdowin/godot-devkit

@@ -83,5 +83,5 @@ and `test-shape` remain individually callable and can be added to `[roster] chec
 `gdscript/warnings/enable=false` in `project.godot`. Omit `warnings` from the roster to disable that
 policy. `test-shape` is an opt-in line budget over tracked integration scripts. Old keys
 `scenario_root`, `runner`, `header`, `header_ledger` and `infra` are refused at exit 2; it has no
-scenario-header or runner dependency. See [[The eight gates|Static checks]] and
+scenario-header or runner dependency. See [[Static checks|The eight gates]] and
 [[Migrating from 3.x to 4.0]].

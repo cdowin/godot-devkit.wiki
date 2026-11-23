@@ -15,4 +15,4 @@ Every write verb takes `--dry-run` (prints a unified diff, writes nothing) and i
 same command twice is a no-op the second time.
 
 The installed `make parse` target imports, compiles scripts and boots the main scene in a sandbox. Every verb:
-[[Verb reference]]. Checks: [[The eight gates|Static checks]].
+[[Verb reference]]. Checks: [[Static checks|The eight gates]].
